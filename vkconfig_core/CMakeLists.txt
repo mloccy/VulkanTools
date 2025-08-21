@@ -26,7 +26,7 @@ source_group("Configurations Files" FILES ${FILES_CONFIGURATIONS})
 file(GLOB FILES_LAYERS_SCHEMA ./layers/layers_schema.json)
 source_group("Schema Files" FILES ${FILES_LAYERS_SCHEMA})
 
-set(FILES_RESOURCES 
+set(FILES_RESOURCES
     ${FILES_CONFIGURATIONS}
     ${FILES_LAYERS_SCHEMA})
 
@@ -37,9 +37,16 @@ if(WIN32)
     if(USE_STATIC_RT_VKCONFIG)
         set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
         message(STATUS "vkconfig-core will link against static runtime")
-    endif()    
+    endif()
 endif()
 
+if (WIN32)
+    get_property(vulkan_dll_path TARGET Vulkan::Loader PROPERTY LOCATION)
+    get_filename_component(VULKAN_DLL_NAME ${vulkan_dll_path} NAME)
+else()
+    set(VULKAN_DLL_NAME "N/A")
+endif()
+configure_file("build_defines.h.in" "build_defines.h")
 add_library(vkconfig-core STATIC ${FILES_ALL})
 target_compile_options(vkconfig-core PRIVATE $<$<CXX_COMPILER_ID:MSVC>:/MP>)
 target_compile_definitions(vkconfig-core PRIVATE QT_NO_DEBUG_OUTPUT QT_NO_WARNING_OUTPUT)

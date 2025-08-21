@@ -16,7 +16,24 @@
 
 cmake_minimum_required(VERSION 3.22.1)
 
-project(VULKAN_TOOLS LANGUAGES CXX)
+if (WIN32)
+    set(HUNTER_ROOT "C:\\.hunter")
+endif()
+include(cmake/HunterGate.cmake)
+HunterGate(
+    URL "https://github.com/mloccy/hunter/archive/refs/tags/v0.25.54.tar.gz"
+    SHA1 "c55de350d5482ff05ec104c6368b1d602ceab3f6"
+    LOCAL)
+
+project(VULKAN_TOOLS LANGUAGES C CXX)
+
+hunter_add_package(Vulkan-Headers)
+hunter_add_package(VUL)
+hunter_add_package(valijson)
+hunter_add_package(jsoncpp)
+hunter_add_package(Vulkan-Loader)
+hunter_add_package(python)
+hunter_add_package(Qt6)
 
 add_subdirectory(scripts)
 

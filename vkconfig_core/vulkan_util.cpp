@@ -23,6 +23,7 @@
 #include "../vkconfig_core/version.h"
 #include "../vkconfig_core/type_platform.h"
 #include "../vkconfig_core/util.h"
+#include "../vkconfig_core/build_defines.h"
 
 #include <QLibrary>
 
@@ -65,7 +66,7 @@ struct VulkanFunctions {
 
 static const char *GetVulkanLibrary() {
     static const char *TABLE[] = {
-        "vulkan-1.dll",              // PLATFORM_WINDOWS_X86
+        WINDOWS_VULKAN_DLL_NAME,     // PLATFORM_WINDOWS_X86
         "vulkan-1.dll",              // PLATFORM_WINDOWS_ARM
         "libvulkan",                 // PLATFORM_LINUX
         "/usr/local/lib/libvulkan",  // PLATFORM_MACOS
